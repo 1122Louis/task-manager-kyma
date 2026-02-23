@@ -1,0 +1,15 @@
+apiVersion: gateway.kyma-project.io/v2
+kind: APIRule
+metadata:
+  name: taskmanager-apirule
+spec:
+  hosts:
+  - taskmanager.c-5c8ea52.kyma.ondemand.com
+  gateway: kyma-system/kyma-gateway
+  service:
+    name: taskmanager-service
+    port: 80
+  rules:
+  - path: /
+    methods: ["GET", "POST", "DELETE"]
+    noAuth: true
